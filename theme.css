@@ -1,0 +1,36 @@
+/* Clone Voice 96 — one theme for every page. No inline styles anywhere. */
+:root{
+  --ink:#14213d; --paper:#fffaf0; --card:#ffffff; --line:#e7ddc8;
+  --orange:#f97316; --teal:#0d9488; --pink:#db2777; --blue:#2563eb;
+  --green:#16a34a; --red:#dc2626; --purple:#7c3aed; --amber:#d97706;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.site-header{background:var(--ink);color:#fff;padding:28px 0 22px}
+.brand{font-size:2rem;font-weight:800;margin:0}
+.tagline{margin:4px 0 0;font-size:1.1rem;opacity:.9}
+main{padding:20px 16px 8px}
+.honest-banner{background:#fef3c7;border:2px solid var(--amber);border-radius:14px;padding:14px 16px;font-weight:600}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+.card h2{margin-top:0}
+.check{display:block;padding:12px 14px;margin:10px 0;border:2px solid var(--line);border-radius:12px;font-size:1.05rem;cursor:pointer}
+.check input{width:24px;height:24px;vertical-align:-5px;margin-right:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pair-single{grid-template-columns:1fr}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:16px 12px;min-height:64px;cursor:pointer;color:#fff;width:100%}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active:not(:disabled){transform:scale(.98)}
+.lang-btn{background:var(--blue)}
+.lang-btn.is-active{background:var(--pink);outline:4px solid var(--ink)}
+.btn-record{background:var(--red)} .btn-stop{background:var(--ink)}
+.btn-play{background:var(--teal)} .btn-delete{background:var(--amber)}
+.btn-export{background:var(--purple)} .btn-generate{background:var(--green)}
+.btn-revoke{background:var(--red)}
+.phrase{font-size:1.35rem;font-weight:700;background:var(--paper);border:2px dashed var(--orange);border-radius:14px;padding:18px;text-align:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.word{border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:700;cursor:pointer;text-align:center}
+.word input{width:22px;height:22px;vertical-align:-4px}
+.status{font-weight:600;color:#475569}
+.site-footer{padding:24px 0 36px;color:#475569}
+@media (max-width:520px){.brand{font-size:1.6rem}.phrase{font-size:1.15rem}}
