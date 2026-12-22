@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clone Voice 96 — Your voice, teaching your child</title>
+<meta name="description" content="A parent records one consent phrase and approved learning words are spoken in that parent's own voice for their child. Consent first, own voice only.">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">Clone Voice 96</p>
+    <p class="tagline">Your voice, teaching your child.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="honest-banner">Prototype: consent, recording and word queue work here on your phone.
+  The voice engine is not connected yet, so no cloned audio is made or faked on this page.
+  English and Arabic are planned first; Urdu has no verified free engine yet.</p>
+
+  <section class="card" id="step-consent">
+    <h2>Step 1 — Your permission</h2>
+    <p>Clone Voice 96 copies only your own voice, only for your child's learning,
+    and only while your permission stands. Tick every line:</p>
+    <label class="check"><input type="checkbox" data-consent="isAdult"> I am 18 or older.</label>
+    <label class="check"><input type="checkbox" data-consent="ownVoice"> This is my own voice, not someone else's.</label>
+    <label class="check"><input type="checkbox" data-consent="understandsClone"> I understand my voice will be copied to speak learning words.</label>
+    <label class="check"><input type="checkbox" data-consent="allowsChildLearningUse"> I allow this only for my child's learning words.</label>
+    <label class="check"><input type="checkbox" data-consent="knowsDeleteAnytime"> I know I can delete my voice profile at any time.</label>
+    <p class="status" id="consentStatus">Permission incomplete.</p>
+  </section>
+
+  <section class="card" id="step-record">
+    <h2>Step 2 — Read this phrase aloud</h2>
+    <div class="pair" role="group" aria-label="Phrase language">
+      <button type="button" class="lang-btn is-active" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+    </div>
+    <div class="pair pair-single">
+      <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+    </div>
+    <p class="phrase" id="phraseText" dir="ltr"></p>
+    <div class="pair">
+      <button type="button" id="recordBtn" class="btn-record" disabled>● Record</button>
+      <button type="button" id="stopBtn" class="btn-stop" disabled>■ Stop</button>
+    </div>
+    <div class="pair">
+      <button type="button" id="playBtn" class="btn-play" disabled>▶ Play my recording</button>
+      <button type="button" id="deleteBtn" class="btn-delete" disabled>Delete recording</button>
+    </div>
+    <p class="status" id="recordStatus">Tick every permission line first. Recording stays on this phone; nothing uploads.</p>
+    <audio id="playback" hidden></audio>
+  </section>
+
+  <section class="card" id="step-words">
+    <h2>Step 3 — Choose learning words</h2>
+    <p>Only approved learning words can be generated — never free text in your voice.
+    Sample from the FirstStep96 catalogue:</p>
+    <div class="words" id="wordList"></div>
+    <p class="status" id="queueStatus">0 words chosen.</p>
+    <div class="pair">
+      <button type="button" id="exportBtn" class="btn-export" disabled>Save my permission + word list</button>
+      <button type="button" id="generateBtn" class="btn-generate" disabled>Generate in my voice</button>
+    </div>
+    <p class="status" id="generateStatus">Generate unlocks when the free voice engine is connected and tested. It is not connected in this prototype.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your control</h2>
+    <p>Revoke permission at any time. Revoking deletes the voice profile, the
+    reference recording and every generated clip, and blocks all generation.</p>
+    <div class="pair pair-single">
+      <button type="button" id="revokeBtn" class="btn-revoke" disabled>Revoke permission and delete my voice</button>
+    </div>
+    <p class="status" id="revokeStatus"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Clone Voice 96 — part of the 96 Security Ecosystem. Own voice only. Consent first. Free only.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
