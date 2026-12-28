@@ -34,3 +34,42 @@ button:active:not(:disabled){transform:scale(.98)}
 .status{font-weight:600;color:#475569}
 .site-footer{padding:24px 0 36px;color:#475569}
 @media (max-width:520px){.brand{font-size:1.6rem}.phrase{font-size:1.15rem}}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;font-weight:800;z-index:20}
+.skip:focus{left:12px;top:12px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.btn-install{background:var(--ink)} .btn-select{background:var(--teal)}
+.progress{font-weight:800;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+@media (max-width:520px){.pair{grid-template-columns:1fr}.card{padding:16px}}
+
+/* shared public pages */
+.page{max-width:960px;margin:0 auto;padding:32px 20px 56px}
+.page h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0 0 14px}
+.page h2{margin:30px 0 10px}
+.page p,.page li{opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin:22px 0}
+.cardx{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:18px}
+.cardx h3{margin:0 0 8px}
+.btnx{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;border:2px solid currentColor;text-decoration:none;margin:6px 8px 6px 0}
+.foot-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:18px 20px}
+@media(max-width:640px){.page{padding:24px 16px 44px}.btnx{display:block;text-align:center}}
+
+/* Professional standard 2026-12-28 — Clone own identity: warm studio paper, navy header, gold stamp rule, muted functional buttons. Not a copy of MSR/Security layout. */
+:root{--ink:#0b1d3a;--paper:#faf7ef;--line:#ddd3ba;--gold:#c9a227;--navy:#061633}
+.site-header{background:var(--navy);border-bottom:3px solid var(--gold);box-shadow:0 10px 30px rgba(6,22,51,.16)}
+.brand::before{content:"96";display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-right:12px;border:2px solid var(--gold);border-radius:50%;color:#ffd766;font-size:15px;font-weight:900;vertical-align:middle}
+.tagline{color:#c7d6ee}
+.card{border:1px solid var(--line);border-top:4px solid var(--gold);box-shadow:0 3px 12px rgba(6,22,51,.07)}
+.honest-banner{background:#fff8e1;border:1px solid var(--gold)}
+.phrase{border:2px dashed var(--gold);background:#fff}
+.lang-btn{background:var(--navy)} .lang-btn.is-active{background:var(--gold);color:#061633;outline-color:var(--navy)}
+.btn-record{background:#b42318}.btn-play{background:#0f766e}.btn-delete{background:#92400e}.btn-export{background:#334155}.btn-generate{background:#166534}.btn-install{background:var(--navy)}.btn-select{background:#0f766e}
+.page h1{color:var(--navy)}
+.cardx{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);box-shadow:0 3px 12px rgba(6,22,51,.07)}
+.btnx{background:var(--navy);color:#fff;border-color:var(--navy);min-height:48px}
+.site-footer,footer{background:var(--navy);color:#c7d6ee;border-top:3px solid var(--gold)}
+footer a,.site-footer a{color:#ffd766}
+.foot-links{background:var(--navy)}
+.foot-links a{color:#ffd766}
+button:focus-visible,input:focus-visible,a:focus-visible{outline-color:var(--gold)}
