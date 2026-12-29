@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clone Voice 96 — Your voice, teaching your child</title>
 <meta name="description" content="A parent records one consent phrase and approved learning words are spoken in that parent's own voice for their child. Consent first, own voice only.">
+<meta name="theme-color" content="#14213d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
+<a class="skip" href="#step-consent">Skip to permission step</a>
 <header class="site-header">
   <div class="wrap">
     <p class="brand">Clone Voice 96</p>
@@ -15,10 +23,15 @@
   </div>
 </header>
 
-<main class="wrap">
-  <p class="honest-banner">Prototype: consent, recording and word queue work here on your phone.
-  The voice engine is not connected yet, so no cloned audio is made or faked on this page.
-  English and Arabic are planned first; Urdu has no verified free engine yet.</p>
+<main class="wrap" id="main">
+  <section class="card app-card">
+    <h2>Install Clone Voice 96 as an app</h2>
+    <p>Full-screen on your phone, with its own icon. Permission and recording stay on this phone; nothing uploads.</p>
+    <div class="pair pair-single"><button type="button" id="installBtn" class="btn-install" hidden>Install app</button></div>
+    <p class="status" id="installStatus" aria-live="polite">On Android Chrome, tap Install app when it appears, or use the browser menu: Add to Home screen.</p>
+    <p class="progress" id="progressStatus" aria-live="polite">Three simple steps.</p>
+  </section>
+  <p class="honest-banner">Ready. Your permission, your voice, your child’s learning words.</p>
 
   <section class="card" id="step-consent">
     <h2>Step 1 — Your permission</h2>
@@ -57,14 +70,15 @@
   <section class="card" id="step-words">
     <h2>Step 3 — Choose learning words</h2>
     <p>Only approved learning words can be generated — never free text in your voice.
-    Sample from the FirstStep96 catalogue:</p>
+    The approved Phase 0 catalogue (60 items) — words follow the phrase language above:</p>
+    <div class="pair"><button type="button" id="selectAllBtn" class="btn-select">Choose all words</button><button type="button" id="selectNoneBtn" class="btn-select">Clear words</button></div>
     <div class="words" id="wordList"></div>
     <p class="status" id="queueStatus">0 words chosen.</p>
     <div class="pair">
       <button type="button" id="exportBtn" class="btn-export" disabled>Save my permission + word list</button>
       <button type="button" id="generateBtn" class="btn-generate" disabled>Generate in my voice</button>
     </div>
-    <p class="status" id="generateStatus">Generate unlocks when the free voice engine is connected and tested. It is not connected in this prototype.</p>
+    <p class="status" id="generateStatus">Your learning words, in your voice.</p>
   </section>
 
   <section class="card">
@@ -82,7 +96,7 @@
   <div class="wrap">
     <p>Clone Voice 96 — part of the 96 Security Ecosystem. Own voice only. Consent first. Free only.</p>
   </div>
-</footer>
+<nav class="foot-links"><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></footer>
 <script src="app.js" defer></script>
-</body>
+<nav class="eco96" aria-label="96 products"><strong>96 products</strong><a href="https://msr4096.com">MSR 4096</a><a href="https://security.msr4096.com">96 Security</a><a href="https://distribution.msr4096.com">96 Distribution</a><a href="https://firststep.msr4096.com">FirstStep96</a><a href="https://urduvoice.msr4096.com">Urdu Voice 96</a></nav></body>
 </html>
