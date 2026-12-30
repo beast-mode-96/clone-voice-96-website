@@ -1,3 +1,4 @@
+import { createMsrIntegration, ALLOWED_ACTIONS } from "./msr-integration.mjs";
 // Clone Voice 96 - public single-person core/API client (public contract only).
 // The protection core, its formula and all customer data stay private
 // and are never included, described or implied here. This client stores
@@ -10,7 +11,7 @@ export const PRODUCT = Object.freeze({
   id: "clone-voice-96", label: "Clone Voice 96", ecosystem: "education",
   frontendStatus: "none", frontend: null,
   backendStatus: "planned", auth: "parent-one-login",
-  customerData: "consent-hash-only", exampleAction: "revoke",
+  customerData: "consent-hash-only", exampleAction: "revoke-voice",
   productionReady: false,
 });
 export const PRODUCTION_READY = false;
@@ -54,7 +55,7 @@ export function oneLoginDescriptor(username) {
 // Descriptor only; it grants nothing and carries no customer content.
 export function freshApprovalDescriptor({ username, action, target } = {}) {
   const a = String(action || ""); const t = String(target || "");
-  if (!ID_RE.test(a)) throw new PublicClientError("bad_action");
+  if (!ID_RE.test(a) || !ALLOWED_ACTIONS.includes(a)) throw new PublicClientError("bad_action");
   if (!REF_RE.test(t)) throw new PublicClientError("bad_target");
   return Object.freeze({ product: PRODUCT.id, username: cleanUsername(username),
     action: a, target: t, freshConfirmationRequired: true,
@@ -63,6 +64,7 @@ export function freshApprovalDescriptor({ username, action, target } = {}) {
 
 // Sealed-envelope validator: ciphertext-only envelope sealed on the
 // customer device. Any readable or secret-bearing field is refused.
+// Legacy local descriptor; use client.msr.validateServerEnvelope for the live wire shape.
 export function validateSealedEnvelope(env) {
   if (!env || typeof env !== "object" || Array.isArray(env)) throw new PublicClientError("bad_envelope");
   refuseForbidden(env);
@@ -93,7 +95,7 @@ export async function selfCheck(fetchImpl = (...args) => fetch(...args)) {
 
 export function createClient({ username, fetchImpl } = {}) {
   const u = cleanUsername(username);
-  return Object.freeze({ product: PRODUCT, tiers: TIERS, username: u,
+  return Object.freeze({ msr: createMsrIntegration({username:u,fetchImpl}), product: PRODUCT, tiers: TIERS, username: u,
     productionReady: false, oneLogin: oneLoginDescriptor(u),
     freshApproval: (args) => freshApprovalDescriptor({ ...args, username: u }),
     validateSealedEnvelope, selfCheck: () => selfCheck(fetchImpl) });
