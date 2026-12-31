@@ -1,0 +1,9 @@
+{
+  "name": "Clone Voice 96",
+  "short_name": "Clone Voice 96",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#14213d",
+  "background_color": "#ffffff"
+}

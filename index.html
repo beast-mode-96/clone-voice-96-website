@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clone Voice 96 — Your voice, teaching your child</title>
-<meta name="description" content="A parent records one consent phrase and approved learning words are spoken in that parent's own voice for their child. Consent first, own voice only.">
+<meta name="description" content="Local consent recording and approved FirstStep96 learning-list preparation. Voice generation is not yet available.">
 <meta name="theme-color" content="#14213d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -26,17 +25,16 @@
 <main class="wrap" id="main">
   <section class="card app-card">
     <h2>Install Clone Voice 96 as an app</h2>
-    <p>Full-screen on your phone, with its own icon. Permission and recording stay on this phone; nothing uploads.</p>
+    <p>Use the browser's install option where supported. Permission and recording stay on this phone; nothing uploads.</p>
     <div class="pair pair-single"><button type="button" id="installBtn" class="btn-install" hidden>Install app</button></div>
     <p class="status" id="installStatus" aria-live="polite">On Android Chrome, tap Install app when it appears, or use the browser menu: Add to Home screen.</p>
-    <p class="progress" id="progressStatus" aria-live="polite">Three simple steps.</p>
+    <p class="progress" id="progressStatus" aria-live="polite"></p>
   </section>
-  <p class="honest-banner">Ready. Your permission, your voice, your child’s learning words.</p>
+  <p class="honest-banner">Local recording and catalogue preparation. Voice synthesis is not yet available.</p>
 
   <section class="card" id="step-consent">
     <h2>Step 1 — Your permission</h2>
-    <p>Clone Voice 96 copies only your own voice, only for your child's learning,
-    and only while your permission stands. Tick every line:</p>
+    <p>Prepare your own adult voice sample for future child-learning use. This page does not verify identity or generate cloned audio. Tick every line:</p>
     <label class="check"><input type="checkbox" data-consent="isAdult"> I am 18 or older.</label>
     <label class="check"><input type="checkbox" data-consent="ownVoice"> This is my own voice, not someone else's.</label>
     <label class="check"><input type="checkbox" data-consent="understandsClone"> I understand my voice will be copied to speak learning words.</label>
@@ -63,19 +61,19 @@
       <button type="button" id="playBtn" class="btn-play" disabled>▶ Play my recording</button>
       <button type="button" id="deleteBtn" class="btn-delete" disabled>Delete recording</button>
     </div>
-    <p class="status" id="recordStatus">Tick every permission line first. Recording stays on this phone; nothing uploads.</p>
+    <p class="status" id="recordStatus">Tick every permission line first. Recording stays in this page; nothing uploads.</p>
     <audio id="playback" hidden></audio>
   </section>
 
   <section class="card" id="step-words">
     <h2>Step 3 — Choose learning words</h2>
     <p>Only approved learning words can be generated — never free text in your voice.
-    The approved Phase 0 catalogue (60 items) — words follow the phrase language above:</p>
+    A small approved learning-word selection follows your phrase language:</p>
     <div class="pair"><button type="button" id="selectAllBtn" class="btn-select">Choose all words</button><button type="button" id="selectNoneBtn" class="btn-select">Clear words</button></div>
     <div class="words" id="wordList"></div>
     <p class="status" id="queueStatus">0 words chosen.</p>
     <div class="pair">
-      <button type="button" id="exportBtn" class="btn-export" disabled>Save my permission + word list</button>
+      <button type="button" id="exportBtn" class="btn-export" disabled>Download FirstStep96 learning plan</button>
       <button type="button" id="generateBtn" class="btn-generate" disabled>Generate in my voice</button>
     </div>
     <p class="status" id="generateStatus">Your learning words, in your voice.</p>
@@ -83,8 +81,7 @@
 
   <section class="card">
     <h2>Your control</h2>
-    <p>Revoke permission at any time. Revoking deletes the voice profile, the
-    reference recording and every generated clip, and blocks all generation.</p>
+    <p>Revoke permission at any time. Revoking stops any recording and releases page-held audio. No voice profile or generated audio is created here.</p>
     <div class="pair pair-single">
       <button type="button" id="revokeBtn" class="btn-revoke" disabled>Revoke permission and delete my voice</button>
     </div>
@@ -96,7 +93,7 @@
   <div class="wrap">
     <p>Clone Voice 96 — part of the 96 Security Ecosystem. Own voice only. Consent first. Free only.</p>
   </div>
-<nav class="foot-links"><a href="features.html">Features</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></footer>
-<script src="app.js" defer></script>
+<nav class="foot-links"><a href="privacy.html">Privacy</a></nav></footer>
+<script src="app.js?v=2" defer></script>
 <nav class="eco96" aria-label="96 products"><strong>96 products</strong><a href="https://msr4096.com">MSR 4096</a><a href="https://security.msr4096.com">96 Security</a><a href="https://distribution.msr4096.com">96 Distribution</a><a href="https://firststep.msr4096.com">FirstStep96</a><a href="https://urduvoice.msr4096.com">Urdu Voice 96</a></nav></body>
 </html>
