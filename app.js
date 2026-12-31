@@ -22,7 +22,7 @@ const selected=()=>wordBoxes.filter(b=>b.checked).map(b=>WORDS.find(w=>w[0]===b.
 function stopTracks(stream){try{stream?.getTracks().forEach(t=>t.stop())}catch{}}
 function clearRecording(){
  ++epoch; pending=false; const old=session; session=null; valid=false;
- if(old){clearTimeout(old.timer); old.parts=[]; old.bytes=0; old.rec.ondataavailable=null; old.rec.onstop=null; old.rec.onerror=null; try{if(old.rec.state!=="inactive")old.rec.stop()}catch{} stopTracks(old.stream)}
+ if(old && old.stopAt < Date.now()){clearTimeout(old.timer); old.parts=[]; old.bytes=0; old.rec.ondataavailable=null; old.rec.onstop=null; old.rec.onerror=null; try{if(old.rec.state!=="inactive")old.rec.stop()}catch{} stopTracks(old.stream)}
  if(url){URL.revokeObjectURL(url);url=null}
  const audio=$("playback"); audio.pause(); audio.removeAttribute("src"); audio.load();
 }
