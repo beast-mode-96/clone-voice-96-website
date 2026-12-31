@@ -8,7 +8,7 @@ ok(TIERS.company.price === "$499/month", "company price");
 ok(TIERS.enterprise.price === "from $4,999/month", "enterprise price");
 ok(TIERS.paymentLive === false, "payment not live");
 const login = oneLoginDescriptor("Test.User"); ok(login.perProductPassword === false && login.username === "test.user", "one login");
-const fa = freshApprovalDescriptor({ username: "test.user", action: "revoke", target: "item-reference-1" });
+const fa = freshApprovalDescriptor({ username: "test.user", action: "revoke-voice", target: "item-reference-1" });
 ok(fa.product === "clone-voice-96" && fa.grantsApproval === false && fa.freshConfirmationRequired === true, "fresh approval descriptor");
 assert.throws(() => freshApprovalDescriptor({ username: "test.user", action: "Bad Action", target: "x1" })); n++;
 const env = { product: "clone-voice-96", version: 1, ref: "record-1", suite_id: "96-SYM-1", ciphertext: "a".repeat(32), wrapped_key: "b".repeat(32), nonce: "c".repeat(24), size_bucket: 4096, epoch: 1 };
